@@ -1,0 +1,502 @@
+import type {
+  ClientLogo,
+  CustomSection,
+  MethodStep,
+  OfferItem,
+  ProjectItem,
+  SiteSettings,
+  TeamMember,
+  TestimonialItem,
+} from '@/types/cms';
+
+export const DEFAULT_SETTINGS: SiteSettings = {
+  id: 1,
+  brand_name: 'askane.',
+  tagline: 'Yapay zekâ ile güçlendirilmiş tasarım stüdyosu',
+  seo_title: 'askane. | Yapay Zekâ ile Güçlendirilmiş Tasarım Ajansı',
+  seo_description:
+    'İnsan eliyle şekillendirilen, yapay zekâ ile parlatılan B2B marka, web, ürün ve motion tasarım stüdyosu.',
+  location_text: 'İstanbul & Uzaktan',
+  contact_email: 'merhaba@askane.studio',
+  contact_phone: '+90 212 000 00 00',
+  showreel_url: 'https://vimeo.com/1246439147',
+  currency_symbol: '€',
+
+  nav_links: [
+    { label: 'Projeler', href: '#projeler' },
+    { label: 'Hizmetler', href: '#hizmetler' },
+    { label: 'Metot', href: '#metot' },
+    { label: 'Ekip', href: '#ekip' },
+  ],
+  nav_cta_label: 'Görüşme Planla',
+  footer_cta_title: 'Aklınızda bir fikir mi var?',
+  footer_cta_accent: 'Birlikte şekillendirelim.',
+  footer_cta_body:
+    'B2B girişimler ve markalar için yüksek dönüşümlü web siteleri, arayüzler ve marka kimlikleri üretiyoruz.',
+  footer_copyright: '© 2026 askane. Tüm hakları saklıdır.',
+  social_links: [
+    { label: 'LinkedIn', href: 'https://linkedin.com' },
+    { label: 'X / Twitter', href: 'https://x.com' },
+    { label: 'Instagram', href: 'https://instagram.com' },
+    { label: 'Dribbble', href: 'https://dribbble.com' },
+  ],
+
+  hero_kicker: 'Yapay zekâ destekli tasarım stüdyosu',
+  hero_title_line1: 'İnsanlar tarafından şekillendirildi.',
+  hero_title_accent: 'Yapay zekâ ile parlatıldı.',
+  hero_subtitle:
+    'Markanız, web siteniz, SaaS ürününüz ve lansman videolarınız için tek bir stüdyo. Yaratıcılık insana ait; hız ve kusursuzluk teknolojiden gelir.',
+  hero_cta_primary: '15 Dakika Ayır',
+  hero_cta_secondary: 'Projeleri Gör',
+  hero_showreel_label: "Showreel'i izle",
+  hero_image_url: '/images/hero-sculpture.png',
+
+  logos_kicker: 'Bize güvenen markalar',
+  logos_accent: 'Girişimler, SaaS ekipleri ve büyüyen markalar.',
+
+  manifesto_text:
+    'Sadece tasarım üretmiyoruz; fikirlerinize hayat veriyoruz. Markanız, web siteniz, ürününüz ve videolarınız için tek bir yaratıcı ekip.',
+  manifesto_accent_word: 'fikirlerinize',
+
+  projects_title: 'Seçili projelerimiz.',
+  projects_hint: 'Bir satırın üzerine gelin: mercek projeyi tam renkli gösterir.',
+
+  offers_title: 'Hizmetlerinizi seçin.',
+  offers_accent: "Brief'inizi oluşturun.",
+  offers_subtitle:
+    "Şeffaf başlangıç fiyatları, net teslim süreleri ve esnek kapsam. İhtiyacınız olan hizmetleri tek tıkla brief çubuğuna ekleyin.",
+
+  method_title: 'İnce düşünülmüş',
+  method_accent: 'bir çalışma metodu!',
+  lighthouse_scores: {
+    performance: 98,
+    bestPractices: 95,
+    seo: 100,
+    accessibility: 97,
+  },
+  revisions_title: 'Sınırsız revizyon',
+  revisions_description:
+    'Proje onaylanana kadar her detay üzerinde birlikte ince ayar yapıyoruz.',
+  satisfaction_rate: 100,
+  satisfaction_label: 'müşteri memnuniyeti',
+
+  team_watermark: 'Ekibimiz',
+  team_photo_url: '/images/team-portrait.png',
+
+  testimonials_title: 'Bizi müşterilerimiz',
+  testimonials_accent: 'daha iyi anlatır!',
+
+  contact_title: 'Projenizden',
+  contact_accent: 'bahsedelim',
+  contact_subtitle:
+    'Takvimden uygun bir 15 dakikalık slot seçin veya doğrudan mesaj bırakın. Aynı gün içinde dönüş yapalım.',
+  referral_heading:
+    'Bize yeni bir müşteri yönlendirin, imzalanan her proje için %10 komisyon kazanın.',
+  referral_cta: 'Tanıştıracağım biri var',
+};
+
+export const DEFAULT_CLIENT_LOGOS: ClientLogo[] = [
+  { id: 'logo-1', name: 'Joko', logo_url: null, website_url: null, sort_order: 1, is_active: true },
+  { id: 'logo-2', name: 'Sifflet', logo_url: null, website_url: null, sort_order: 2, is_active: true },
+  { id: 'logo-3', name: 'Tomorro', logo_url: null, website_url: null, sort_order: 3, is_active: true },
+  { id: 'logo-4', name: 'Gigi', logo_url: null, website_url: null, sort_order: 4, is_active: true },
+  { id: 'logo-5', name: 'Kimple', logo_url: null, website_url: null, sort_order: 5, is_active: true },
+  { id: 'logo-6', name: 'SupplyOS', logo_url: null, website_url: null, sort_order: 6, is_active: true },
+  { id: 'logo-7', name: 'Cyruss', logo_url: null, website_url: null, sort_order: 7, is_active: true },
+  { id: 'logo-8', name: 'HelloAsso', logo_url: null, website_url: null, sort_order: 8, is_active: true },
+  { id: 'logo-9', name: 'iLeo', logo_url: null, website_url: null, sort_order: 9, is_active: true },
+  { id: 'logo-10', name: 'Tortilla', logo_url: null, website_url: null, sort_order: 10, is_active: true },
+  { id: 'logo-11', name: 'Paxity', logo_url: null, website_url: null, sort_order: 11, is_active: true },
+  { id: 'logo-12', name: 'Formind', logo_url: null, website_url: null, sort_order: 12, is_active: true },
+];
+
+export const DEFAULT_PROJECTS: ProjectItem[] = [
+  {
+    id: 'proj-1',
+    slug: 'joko',
+    index_label: '01',
+    title: 'Joko',
+    summary: 'Milyonlarca kullanıcının alışveriş deneyimini yeniden kurgulayan web ve marka sistemi.',
+    disciplines: 'Branding, Web, Motion',
+    year: '2026',
+    client_name: 'Joko',
+    cover_image_url: '/images/project-saas.png',
+    case_study_body:
+      'Joko için dönüşüm odaklı yeni nesil tasarım sistemi, interaktif ürün sayfaları ve yüksek hızlı kampanya şablonları geliştirildi.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    id: 'proj-2',
+    slug: 'tomorro',
+    index_label: '02',
+    title: 'Tomorro',
+    summary: 'B2B sözleşme yönetimi SaaS platformu için modern ürün dili ve kurumsal site.',
+    disciplines: 'Web, UX/UI, Design System',
+    year: '2026',
+    client_name: 'Tomorro',
+    cover_image_url: '/images/project-brand.png',
+    case_study_body:
+      'Karmaşık hukuk ve sözleşme süreçlerini sadeleştiren, kurumsal güven veren karanlık/aydınlık hibrit arayüz mimarisi.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    id: 'proj-3',
+    slug: 'sifflet-data',
+    index_label: '03',
+    title: 'Sifflet Data',
+    summary: 'Veri gözlemlenebilirliği lideri için yüksek performanslı pazarlama sitesi.',
+    disciplines: 'Branding, Web, Motion',
+    year: '2025',
+    client_name: 'Sifflet',
+    cover_image_url: '/images/project-saas.png',
+    case_study_body:
+      'Kurumsal veri ekiplerine hitap eden teknik netlikte tipografi, animasyonlu ürün akışları ve modüler CMS altyapısı.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 3,
+    is_active: true,
+  },
+  {
+    id: 'proj-4',
+    slug: 'gigi',
+    index_label: '04',
+    title: 'Gigi',
+    summary: 'Eğitim ve yapay zekâ girişimi için cesur görsel kimlik ve lansman deneyimi.',
+    disciplines: 'Identity, Landing Page',
+    year: '2025',
+    client_name: 'Gigi',
+    cover_image_url: '/images/project-brand.png',
+    case_study_body:
+      'Sıfırdan marka stratejisi, özel illüstrasyon dili ve yatırımcı sunumuna uyumlu etkileşimli web vitrini.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 4,
+    is_active: true,
+  },
+  {
+    id: 'proj-5',
+    slug: 'cyruss',
+    index_label: '05',
+    title: 'Cyruss',
+    summary: 'Siber güvenlik platformu için rafine karanlık mod ürün deneyimi.',
+    disciplines: 'UX Product, Web',
+    year: '2025',
+    client_name: 'Cyruss',
+    cover_image_url: '/images/project-saas.png',
+    case_study_body:
+      'Gerçek zamanlı tehdit izleme panelleri, sadeleştirilmiş bilgi mimarisi ve dönüşüm artıran demo rezervasyon akışı.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 5,
+    is_active: true,
+  },
+  {
+    id: 'proj-6',
+    slug: 'supplyos',
+    index_label: '06',
+    title: 'SupplyOS',
+    summary: 'E-ticaret lojistiğini tek ekranda birleştiren yeni nesil B2B vitrin.',
+    disciplines: 'Branding, Next.js, SaaS',
+    year: '2025',
+    client_name: 'SupplyOS',
+    cover_image_url: '/images/project-brand.png',
+    case_study_body:
+      'Modüler bileşen kütüphanesi, çok dilli sayfa yapısı ve hızlı büyüme ekibi için kolay yönetilebilir içerik paneli.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 6,
+    is_active: true,
+  },
+  {
+    id: 'proj-7',
+    slug: 'ileo',
+    index_label: '07',
+    title: 'iLeo',
+    summary: 'Kamu ve özel sektör için erişilebilir, hızlı ve modern dijital dönüşüm sitesi.',
+    disciplines: 'Web, Erişilebilirlik, SEO',
+    year: '2024',
+    client_name: 'iLeo',
+    cover_image_url: '/images/project-saas.png',
+    case_study_body:
+      'WCAG uyumlu yüksek kontrast tasarım, 98+ Lighthouse performansı ve sürdürülebilir tasarım kütüphanesi.',
+    live_url: null,
+    is_featured: true,
+    sort_order: 7,
+    is_active: true,
+  },
+];
+
+export const DEFAULT_OFFERS: OfferItem[] = [
+  {
+    id: 'offer-1',
+    index_label: '01',
+    category: 'Başlat',
+    title: 'Landing Page',
+    price_amount: 1900,
+    price_suffix: 'KDV hariç',
+    duration_label: '2 gün',
+    description:
+      'Ürününüzü veya kampanyanızı hızla test etmek için yüksek dönüşümlü tek sayfa tasarım ve yayına alma.',
+    deliverables: [
+      'Özel tasarım yönelimi',
+      'Duyarlı geliştirme',
+      'SEO & hız optimizasyonu',
+      'Sınırsız revizyon',
+    ],
+    accent_color: '#ff6a1a',
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    id: 'offer-2',
+    index_label: '02',
+    category: 'Başlat',
+    title: 'Motion Design — Launch',
+    price_amount: 3200,
+    price_suffix: 'KDV hariç',
+    duration_label: '6 gün',
+    description:
+      "Ürün lansmanınızı sosyal medya ve web'de öne çıkaran sinematik ürün tanıtım filmi.",
+    deliverables: [
+      'Senaryo & storyboard',
+      '60-90 sn ürün videosu',
+      'Sosyal medya dikey kesitleri',
+      'Özel ses tasarımı',
+    ],
+    accent_color: '#ff2e7e',
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    id: 'offer-3',
+    index_label: '03',
+    category: 'İnşa Et',
+    title: 'Branding & Kimlik',
+    price_amount: 2200,
+    price_suffix: 'KDV hariç',
+    duration_label: '4 - 6 hafta',
+    description:
+      'Logo, renk sistemi, tipografi ve marka rehberiyle baştan sona tutarlı bir görsel dünya.',
+    deliverables: [
+      'Stratejik konumlandırma',
+      'Logo & ikon sistemi',
+      'Renk ve tipografi kılavuzu',
+      'Sosyal medya & sunum şablonları',
+    ],
+    accent_color: '#ffb27a',
+    sort_order: 3,
+    is_active: true,
+  },
+  {
+    id: 'offer-4',
+    index_label: '04',
+    category: 'İnşa Et',
+    title: 'Kurumsal Web Sitesi',
+    price_amount: 3800,
+    price_suffix: 'KDV hariç',
+    duration_label: '4 - 6 hafta',
+    description:
+      'Yönetim panelli, SEO odaklı, mikro etkileşimlerle zenginleştirilmiş çok sayfalı modern web sitesi.',
+    deliverables: [
+      'Özel UI/UX tasarım',
+      'Next.js & Supabase CMS',
+      'Animasyon & performans ayarı',
+      'Yönetim paneli eğitimi',
+    ],
+    accent_color: '#ff6a1a',
+    sort_order: 4,
+    is_active: true,
+  },
+  {
+    id: 'offer-5',
+    index_label: '05',
+    category: 'İnşa Et',
+    title: 'UX Product (SaaS)',
+    price_amount: 6300,
+    price_suffix: 'KDV hariç',
+    duration_label: '3 - 8 hafta',
+    description:
+      'Karmaşık SaaS akışlarını sadeleştiren, geliştirici dostu Figma tasarım sistemi ve prototipler.',
+    deliverables: [
+      'Kullanıcı akışları & wireframe',
+      'Yüksek sadakatli arayüzler',
+      'Ölçeklenebilir design system',
+      'Etkileşimli prototip',
+    ],
+    accent_color: '#ff2e7e',
+    sort_order: 5,
+    is_active: true,
+  },
+  {
+    id: 'offer-6',
+    index_label: '06',
+    category: 'Sürekli Üretim',
+    title: 'Stüdyo Tasarım Aboneliği',
+    price_amount: 1900,
+    price_suffix: '/ ay',
+    duration_label: '25 saat / ay',
+    description:
+      'Düzenli tasarım, yeni sayfalar, kampanya görselleri ve arayüz iyileştirmeleri için esnek aylık destek.',
+    deliverables: [
+      'Aylık 25 saat kıdemli tasarım',
+      'Hızlı teslimat kanalı',
+      'Web + ürün + sunum desteği',
+      'İstediğiniz zaman duraklatın',
+    ],
+    accent_color: '#ffb27a',
+    sort_order: 6,
+    is_active: true,
+  },
+  {
+    id: 'offer-7',
+    index_label: '07',
+    category: 'Sürekli Üretim',
+    title: '1-Day Sprint',
+    price_amount: 690,
+    price_suffix: '/ gün',
+    duration_label: 'Min. 3 gün / ay',
+    description:
+      'Belirli bir lansman, sunum veya sayfa yenilemesi için odaklanmış günlük tasarım desteği.',
+    deliverables: [
+      'Günlük tam odak üretim',
+      'Aynı gün canlı önizleme',
+      'Esnek planlama',
+      'Doğrudan kıdemli direktör',
+    ],
+    accent_color: '#ff6a1a',
+    sort_order: 7,
+    is_active: true,
+  },
+];
+
+export const DEFAULT_METHOD_STEPS: MethodStep[] = [
+  {
+    id: 'step-1',
+    step_number: '01',
+    title: 'Önce sizi dinliyoruz.',
+    description:
+      '15 dakikalık net bir keşif görüşmesinde hedeflerinizi, kullanıcılarınızı ve önceliklerinizi belirliyoruz. Gereksiz toplantı yok; doğrudan somut yol haritası.',
+    mockup_type: 'listen',
+    highlights: ['15 dk keşif görüşmesi', 'Net brief ve zaman çizelgesi', 'Sabit & şeffaf bütçe'],
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    id: 'step-2',
+    step_number: '02',
+    title: 'Sonra birlikte üretiyoruz.',
+    description:
+      'Tasarım, geliştirme ve yapay zekâ hızlandırmalı üretim sürecini canlı bağlantı üzerinden anlık takip ediyor, her aşamada yorum bırakabiliyorsunuz.',
+    mockup_type: 'create',
+    highlights: ['Canlı Figma / önizleme linki', 'Günlük ilerleme güncellemeleri', 'Sınırsız ince ayar'],
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    id: 'step-3',
+    step_number: '03',
+    title: 'Ve siz keyfini sürün.',
+    description:
+      "Yüksek Lighthouse skorlu, yönetim panelinden tek tıkla güncellenebilen, Vercel'de yayına hazır projenizi eksiksiz teslim ediyoruz.",
+    mockup_type: 'launch',
+    highlights: ['98+ hız & SEO skoru', 'Tam kontrol yönetim paneli', 'Yayın sonrası destek'],
+    sort_order: 3,
+    is_active: true,
+  },
+];
+
+export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'team-1',
+    name: 'Emre',
+    role: 'Tasarım & Web Mühendisi',
+    bio: 'Yüksek performanslı arayüzler, mikro etkileşimler ve ölçeklenebilir modern web mimarileri inşa ediyor.',
+    photo_url: '/images/team-portrait.png',
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    id: 'team-2',
+    name: 'Deniz',
+    role: 'Kurucu & Kreatif Direktör',
+    bio: 'Marka stratejisi, B2B ürün deneyimi ve yapay zekâ destekli yaratıcı süreçlerin yönetiminden sorumlu.',
+    photo_url: '/images/team-portrait.png',
+    sort_order: 2,
+    is_active: true,
+  },
+];
+
+export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'test-1',
+    quote:
+      'Ekip beklentilerimizin çok üzerinde bir hız ve tasarım kalitesi sundu. Yeni sitemiz yayına girdikten sonraki ilk ayda nitelikli demo taleplerimiz iki katına çıktı.',
+    author_name: 'Selin Kaya',
+    author_role: 'Pazarlama Direktörü',
+    company: 'Sifflet Data',
+    avatar_url: null,
+    feature_image_url: '/images/project-saas.png',
+    layout_variant: 'wide',
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    id: 'test-2',
+    quote:
+      'Karmaşık ürünümüzü dakikalar içinde anlaşılır kılan sade ve karakterli bir görsel dil kurdular.',
+    author_name: 'Kaan Demir',
+    author_role: 'Kurucu Ortak',
+    company: 'SupplyOS',
+    avatar_url: null,
+    feature_image_url: null,
+    layout_variant: 'half',
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    id: 'test-3',
+    quote:
+      'Hem marka kimliği hem de yönetim paneli aynı titizlikle ele alındı. Artık kampanya sayfalarını dakikalar içinde güncelliyoruz.',
+    author_name: 'Zeynep Aydın',
+    author_role: 'Ürün Lideri',
+    company: 'Joko',
+    avatar_url: null,
+    feature_image_url: null,
+    layout_variant: 'half',
+    sort_order: 3,
+    is_active: true,
+  },
+  {
+    id: 'test-4',
+    quote:
+      'Doğrudan senior ekiple çalışmanın farkını ilk günden hissettik. İletişim net, teslimler dakiktir ve sonuçlar gerçekten ölçülebilir.',
+    author_name: 'Mert Öztürk',
+    author_role: 'CEO',
+    company: 'SmartProspective',
+    avatar_url: null,
+    feature_image_url: '/images/project-brand.png',
+    layout_variant: 'wide',
+    sort_order: 4,
+    is_active: true,
+  },
+];
+
+export const DEFAULT_CUSTOM_SECTIONS: CustomSection[] = [
+  {
+    id: 'sec-1',
+    section_key: 'legal-notice',
+    page_slug: '/yasal',
+    title: 'Yasal Bildirim ve Gizlilik',
+    subtitle: 'Kişisel verilerin korunması ve kullanım koşulları',
+    body: 'Bu alan yönetim panelindeki "Özel Bölümler" sekmesinden güncellenebilir. İleride ekleyeceğiniz tüm yeni ön yüz sayfaları ve kampanya blokları bu yapı üzerinden dinamik olarak yönetilir.',
+    content_json: { company: 'askane. Studio', updated: '2026-12-22' },
+    sort_order: 1,
+    is_active: true,
+  },
+];
