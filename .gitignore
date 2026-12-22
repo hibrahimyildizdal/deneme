@@ -1,0 +1,22 @@
+# Bağımlılıklar
+node_modules
+
+# Derleme çıktısı
+dist
+dist-ssr
+*.local
+
+# Ortam değişkenleri
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Editör ve işletim sistemi
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
